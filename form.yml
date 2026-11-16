@@ -9,7 +9,6 @@ form:
   - bih_cpus
   - bih_mem
   - bih_time
-  - bih_partition
 attributes:
   jupyter_kind:
     widget: "select"
@@ -72,15 +71,5 @@ attributes:
     label: "Running time"
     value: "1d"
     required: true
-    help: "Specify the running time as either hours (e.g., '12h') or days (e.g., '3d')."
+    help: "Specify the running time as either hours (e.g., '12h') or days (e.g., '3d'). Maximum is 7d."
     pattern: "^([0-9]{1,2}h|[1-9]d|1[0-4]d)$"
-  bih_partition:
-    widget: select
-    label: "partition to run in"
-    value: "long"
-    help: |
-      - **medium** - at most 7 days available (up to 128 cores in all jobs)
-      - **long** - at most 28 days available (upt o 32 cores in all jobs)
-    options:
-      - [ "medium", "medium" ]
-      - [ "long", "long" ]
