@@ -80,10 +80,14 @@ attributes:
     label: "HPC partition"
     value: "medium"
     help: |
-      - **medium**: Up to 7 days runtime, with a maximum of 128 cores across all your jobs.
-      - **long**: Up to 28 days runtime, with a maximum of 32 cores across all your jobs.
-      - **gpu**: GPU partition for GPU-accelerated computing.
+      One session runs on one node, so a single session cannot exceed that node's
+      cores and memory. The per-user caps below are totals across all your jobs.
+      - **medium**: up to 7 days. CPU nodes have 32-96 cores and 115-376 GB. Per-user cap 512 cores / 3.5 TB.
+      - **long**: up to 14 days. Same CPU nodes, but a much tighter per-user cap of 64 cores / 448 GB.
+      - **gpu**: 7 days (QoS limit, not the 14 days the partition advertises). Requests one GPU.
+        GPU nodes have 64-192 cores and 345-976 GB.
+      Keep requests as small and short as practical to improve cluster fairness!
     options:
-      - [ "Medium (7d, up to 128 CPU)", "medium" ]
-      - [ "Long (28d, up to 32 CPU)", "long" ]
-      - [ "GPU (GPU-accelerated)", "gpu" ]
+      - [ "Medium (7d)", "medium" ]
+      - [ "Long (14d, max 64 CPU / 448 GB per user)", "long" ]
+      - [ "GPU (7d, 1 GPU)", "gpu" ]
