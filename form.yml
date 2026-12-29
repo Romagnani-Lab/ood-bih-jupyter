@@ -25,17 +25,17 @@ attributes:
     help: |
       Python is provided through a conda or pixi environment.
     options:
-      - [ "Conda environment", "miniconda", data-set-conda-path: "~/work/bin/miniforge3/bin:python_singlecell", data-hide-pixi-path: true ]
       - [ "Pixi environment", "pixi", data-hide-conda-path: true, data-set-conda-path: "", data-set-pixi-path: "~/work/bin/pixi/jupyter" ]
+      - [ "Conda environment", "miniconda", data-set-conda-path: "~/work/bin/miniforge3/bin:my-python-env", data-hide-pixi-path: true ]
   conda_path:
     widget: "text_field"
     label: "Path to conda environment"
     help: |
       Specify the full path to your Miniforge3 installation's 'bin' directory,
       followed by a colon and the name of your Python environment.
-      Example: `~/work/bin/miniforge3/bin:python_singlecell`
+      Example: `~/work/bin/miniforge3/bin:my-python-env`
     required: false
-    value: "~/work/bin/miniforge3/bin:python_singlecell"
+    value: "~/work/bin/miniforge3/bin:my-python-env"
   pixi_path:
     widget: "text_field"
     label: "Path to pixi project directory"
